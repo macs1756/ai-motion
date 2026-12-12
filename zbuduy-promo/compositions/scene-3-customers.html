@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #f6f5f1;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .header {
+      position: absolute;
+      top: 150px;
+      left: 96px;
+      right: 96px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: #f27a21;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 800;
+      padding: 12px 30px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .title {
+      margin-top: 22px;
+      font-size: 74px;
+      font-weight: 800;
+      color: #102239;
+      line-height: 1.08;
+    }
+    .steps {
+      position: absolute;
+      top: 390px;
+      left: 96px;
+      right: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .step {
+      background: #ffffff;
+      border: 2px solid #dce2e8;
+      border-radius: 26px;
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      box-shadow: 0 12px 28px rgba(16, 34, 57, 0.06);
+    }
+    .num {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: #102239;
+      color: #ffffff;
+      font-size: 34px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text {
+      font-size: 34px;
+      font-weight: 700;
+      color: #102239;
+      line-height: 1.2;
+    }
+    .screen-wrap {
+      position: absolute;
+      top: 900px;
+      left: 88px;
+      right: 88px;
+      height: 820px;
+      background: #102239;
+      border-radius: 36px;
+      padding: 18px;
+      box-shadow: 0 32px 70px rgba(16, 34, 57, 0.24);
+      overflow: hidden;
+    }
+    .browser-bar {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px 12px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .url-bar {
+      margin-left: 16px;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .screen-frame {
+      width: 100%;
+      height: 736px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .screen-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3-customers" data-width="1080" data-height="1920" data-duration="7">
+    <div class="header" id="s3-head">
+      <div class="pill">Для замовників</div>
+      <div class="title">Ти замовник?</div>
+    </div>
+
+    <div class="steps">
+      <div class="step" id="st-1">
+        <div class="num">1</div>
+        <div class="step-text">Опиши, що потрібно зробити</div>
+      </div>
+      <div class="step" id="st-2">
+        <div class="num">2</div>
+        <div class="step-text">Вкажи місто, бюджет та контактні дані</div>
+      </div>
+      <div class="step" id="st-3">
+        <div class="num">3</div>
+        <div class="step-text">Отримуй дзвінки та повідомлення від майстрів</div>
+      </div>
+    </div>
+
+    <div class="screen-wrap" id="s3-screen">
+      <div class="browser-bar">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="url-bar">zbuduy.com</div>
+      </div>
+      <div class="screen-frame">
+        <img id="s3-img" src="assets/screens/full-page.png" alt="Zbuduy.com — головна та оголошення" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#s3-head", { y: 36, opacity: 0 });
+    gsap.set(["#st-1", "#st-2", "#st-3"], { x: -60, opacity: 0 });
+    gsap.set("#s3-screen", { y: 180, opacity: 0, scale: 0.94 });
+
+    tl.to("#s3-head", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1)
+      .to("#st-1", { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.6)
+      .to("#st-2", { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 1.2)
+      .to("#st-3", { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 1.8)
+      .to("#s3-screen", { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }, 1.9)
+      .to("#s3-img", { y: -680, duration: 2.8, ease: "power1.inOut" }, 2.4)
+      .to({}, { duration: 0.3 }, 5.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-3-customers"] = tl;
+  </script>
+</template>

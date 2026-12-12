@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #ffffff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: var(--ground);
+      }
+      #logo-wrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Весь логотип 786x632 у натуральному розмірі. Зум і поява застосовуються сюди. */
+      #logo {
+        position: relative;
+        width: 786px;
+        height: 632px;
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+      /* Дах + димохід + віконце: жорстка частина, що гойдається. */
+      #logo-roof {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 786px;
+        height: 488px;
+        will-change: transform;
+      }
+      /* Напис ZBUDUY: нерухомий. */
+      #logo-wordmark {
+        position: absolute;
+        left: 0;
+        top: 488px;
+        width: 786px;
+        height: 144px;
+      }
+      /* Дим: одна сталa форма в коробці 786x632, основа на верхівці димоходу (562, 262).
+         Росте безперервно: маска відкриває його від основи вгору, і він збільшується. */
+      #logo-smoke {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 786px;
+        height: 632px;
+        opacity: 0;
+        transform-origin: 562px 262px;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-size: 100% 100%;
+        mask-size: 100% 100%;
+        will-change: transform, opacity, mask-image;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="4.6"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="logo-wrap">
+        <div id="logo">
+          <img
+            id="logo-roof"
+            class="clip"
+            data-start="0"
+            data-duration="4.6"
+            data-track-index="0"
+            src="assets/logo2-roof.png"
+            alt=""
+          />
+          <img
+            id="logo-wordmark"
+            class="clip"
+            data-start="0"
+            data-duration="4.6"
+            data-track-index="1"
+            src="assets/logo2-wordmark.png"
+            alt="ZBUDUY"
+          />
+          <img
+            id="logo-smoke"
+            class="clip"
+            data-start="0"
+            data-duration="4.6"
+            data-track-index="2"
+            src="assets/logo2-smoke.png"
+            alt=""
+          />
+        </div>
+      </div>
+
+      <!-- Звуки (усі CC0, титри не обов'язкові, див. assets/sfx/CREDITS.md):
+           зум — звук d1.mp3 з папки public (власний файл), починається з появи логотипу;
+           нахили даху — один відрізок з файлу public/d2.mp3 (4.4–5.4 с, на весь рух обох нахилів; див. CREDITS.md);
+           дим — спокійний гул з файлу public/d3.mp3 (33.4–35.0 с), без різких звуків. -->
+      <audio
+        id="sfx-zoom"
+        data-start="0.06"
+        data-duration="1.08"
+        data-volume="0.5"
+        data-track-index="3"
+        src="assets/sfx/zoom-d1.mp3"
+      ></audio>
+      <audio
+        id="sfx-tilt"
+        data-start="1.31"
+        data-duration="1.31"
+        data-volume="1"
+        data-track-index="4"
+        src="assets/sfx/tilt-grow-both.wav"
+      ></audio>
+      <audio
+        id="sfx-smoke"
+        data-start="2.7"
+        data-duration="1.6"
+        data-volume="1"
+        data-track-index="3"
+        src="assets/sfx/smoke-hum.wav"
+      ></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const logoEl = document.getElementById("logo");
+      const roofEl = document.getElementById("logo-roof");
+      const smokeEl = document.getElementById("logo-smoke");
+
+      // Кожен стан веде власний твін; render() збирає їх разом.
+      const fade = { p: 0 }; // поява логотипу з прозорості
+      const zoom = { p: 0 }; // масштаб 100 -> 1
+      const rock = { t: 0 }; // гойдання даху
+      const smoke = { p: 0 }; // ріст диму, 0..1 (безперервний)
+
+      // Перші 0.1 с — чисто білий екран. Усе нижче починається після цієї паузи.
+      const T0 = 0.1;
+
+      const FADE_DUR = 0.2;
+
+      const ZOOM_FROM = 100;
+      const ZOOM_TO = 1;
+      const ZOOM_DUR = 1.2;
+
+      // Гойдання: спочатку навколо правої опори, потім лівої (після зуму).
+      const ROCK_START = T0 + ZOOM_DUR; // 1.3 с
+      const RIGHT_DUR = 0.7;
+      const LEFT_DUR = 0.7;
+      const ROCK_DUR = RIGHT_DUR + LEFT_DUR;
+      const RIGHT_AMP = 9; // градуси
+      const LEFT_AMP = 9; // градуси
+
+      // Опори даху в системі логотипу (px).
+      const PIVOT_RIGHT = "661px 479px";
+      const PIVOT_LEFT = "116px 478px";
+
+      // Дим: ріст від нуля до повного, одразу після гойдання.
+      const SMOKE_START = ROCK_START + ROCK_DUR; // 2.6 с
+      const SMOKE_DUR = 1.4;
+      const SMOKE_BASE_Y = 262; // низ диму в коробці (над верхівкою димоходу)
+      const SMOKE_TOP_Y = 4; // верх повного диму в коробці
+      const SMOKE_SOFT = 80; // м'якість краю маски, px
+      const SMOKE_SCALE_FROM = 0.12; // стартовий масштаб (крихітний дим)
+
+      function rockState(t) {
+        if (t <= 0) return { angle: 0, origin: PIVOT_RIGHT };
+        if (t < RIGHT_DUR) {
+          return { angle: RIGHT_AMP * Math.sin(Math.PI * (t / RIGHT_DUR)), origin: PIVOT_RIGHT };
+        }
+        const u = Math.min(1, (t - RIGHT_DUR) / LEFT_DUR);
+        return { angle: -LEFT_AMP * Math.sin(Math.PI * u), origin: PIVOT_LEFT };
+      }
+
+      function render() {
+        const s = Math.pow(ZOOM_FROM, 1 - zoom.p) * Math.pow(ZOOM_TO, zoom.p);
+        logoEl.style.transform = "scale(" + s + ")";
+        logoEl.style.opacity = String(fade.p);
+
+        const r = rockState(rock.t);
+        roofEl.style.transformOrigin = r.origin;
+        roofEl.style.transform = "rotate(" + r.angle + "deg)";
+
+        // Безперервний ріст диму: край маски піднімається від основи до верху,
+        // а сам дим одночасно збільшується від малого до повного розміру.
+        const e = smoke.p;
+        const yEdge = SMOKE_BASE_Y - (SMOKE_BASE_Y - (SMOKE_TOP_Y - SMOKE_SOFT)) * e;
+        const mask =
+          "linear-gradient(to bottom, rgba(0,0,0,0) " +
+          yEdge.toFixed(2) +
+          "px, rgba(0,0,0,1) " +
+          (yEdge + SMOKE_SOFT).toFixed(2) +
+          "px)";
+        smokeEl.style.webkitMaskImage = mask;
+        smokeEl.style.maskImage = mask;
+        smokeEl.style.opacity = e <= 0 ? "0" : "1";
+        smokeEl.style.transform = "scale(" + (SMOKE_SCALE_FROM + (1 - SMOKE_SCALE_FROM) * e).toFixed(4) + ")";
+      }
+
+      tl.fromTo(
+        fade,
+        { p: 0 },
+        { p: 1, duration: FADE_DUR, ease: "power1.out", onUpdate: render, onReverseComplete: render },
+        T0,
+      );
+
+      tl.fromTo(
+        zoom,
+        { p: 0 },
+        { p: 1, duration: ZOOM_DUR, ease: "power3.out", onUpdate: render, onReverseComplete: render },
+        T0,
+      );
+
+      tl.fromTo(
+        rock,
+        { t: 0 },
+        { t: ROCK_DUR, duration: ROCK_DUR, ease: "none", onUpdate: render, onReverseComplete: render },
+        ROCK_START,
+      );
+
+      tl.fromTo(
+        smoke,
+        { p: 0 },
+        { p: 1, duration: SMOKE_DUR, ease: "power2.out", onUpdate: render, onReverseComplete: render },
+        SMOKE_START,
+      );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #f6f5f1;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .layout {
+      width: 100%;
+      height: 100%;
+      padding: 90px 88px 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .top-logo {
+      display: flex;
+      justify-content: center;
+    }
+    .top-logo img {
+      width: 340px;
+      height: auto;
+      filter: drop-shadow(0 12px 22px rgba(16, 34, 57, 0.12));
+    }
+    .header {
+      text-align: center;
+    }
+    .title {
+      font-size: 56px;
+      font-weight: 800;
+      color: #102239;
+      line-height: 1.15;
+    }
+    .accent {
+      color: #f27a21;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 24px;
+    }
+    .card {
+      background: #ffffff;
+      border: 2px solid #dce2e8;
+      border-radius: 28px;
+      padding: 32px 26px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      box-shadow: 0 12px 28px rgba(16, 34, 57, 0.06);
+    }
+    .icon-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: rgba(242, 122, 33, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-box svg {
+      width: 40px;
+      height: 40px;
+      stroke: #f27a21;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .label {
+      font-size: 34px;
+      font-weight: 800;
+      color: #102239;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-5-trades" data-width="1080" data-height="1920" data-duration="5">
+    <div class="layout">
+    <div class="top-logo" id="s5-logo">
+      <img src="assets/brand/logo-transparent.png" alt="Zbuduy" />
+    </div>
+
+    <div class="header" id="s5-head">
+      <div class="title">
+        Усе для будівництва та ремонту <span class="accent">в одному місці</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="t1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></div>
+        <div class="label">Плитка</div>
+      </div>
+      <div class="card" id="t2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="label">Електрика</div>
+      </div>
+      <div class="card" id="t3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+        <div class="label">Сантехніка</div>
+      </div>
+      <div class="card" id="t4">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg></div>
+        <div class="label">Оздоблення</div>
+      </div>
+      <div class="card" id="t5">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="10" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="5" rx="1"/><rect x="3" y="16" width="18" height="5" rx="1"/></svg></div>
+        <div class="label">Мурування</div>
+      </div>
+      <div class="card" id="t6">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
+        <div class="label">Покрівля</div>
+      </div>
+      <div class="card" id="t7">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="2" y="11" width="13" height="7" rx="2"/><path d="M15 14h4l3 3v1h-7"/><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg></div>
+        <div class="label">Спецтехніка</div>
+      </div>
+      <div class="card" id="t8">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div class="label">Зварювання</div>
+      </div>
+      <div class="card" id="t9">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M6 14V7h12v7"/></svg></div>
+        <div class="label">Фундамент</div>
+      </div>
+      <div class="card" id="t10">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/></svg></div>
+        <div class="label">Фасад</div>
+      </div>
+      <div class="card" id="t11">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 17l9-5 9 5-9 5-9-5z"/><path d="M3 12l9-5 9 5"/></svg></div>
+        <div class="label">Підлога</div>
+      </div>
+      <div class="card" id="t12">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="4" y1="12" x2="20" y2="12"/></svg></div>
+        <div class="label">Вікна та двері</div>
+      </div>
+      <div class="card" id="t13">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="label">Опалення</div>
+      </div>
+      <div class="card" id="t14">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M15 4l5 5-9 9H6v-5l9-9z"/><path d="M3 21h18"/></svg></div>
+        <div class="label">Демонтаж</div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cards = ["#t1","#t2","#t3","#t4","#t5","#t6","#t7","#t8","#t9","#t10","#t11","#t12","#t13","#t14"];
+
+    gsap.set("#s5-logo", { y: -40, opacity: 0 });
+    gsap.set("#s5-head", { y: 30, opacity: 0 });
+    gsap.set(cards, { y: 34, scale: 0.9, opacity: 0 });
+
+    tl.to("#s5-logo", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.05)
+      .to("#s5-head", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.2)
+      .to(cards, { y: 0, scale: 1, opacity: 1, duration: 0.35, stagger: 0.08, ease: "back.out(1.4)" }, 0.45)
+      .to({}, { duration: 2.8 }, 2.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-5-trades"] = tl;
+  </script>
+</template>

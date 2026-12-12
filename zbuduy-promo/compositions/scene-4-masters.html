@@ -1,0 +1,172 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #102239;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .header {
+      position: absolute;
+      top: 90px;
+      left: 96px;
+      right: 96px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(242, 122, 33, 0.2);
+      color: #ff9a4d;
+      font-size: 32px;
+      font-weight: 800;
+      padding: 12px 30px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .title {
+      margin-top: 22px;
+      font-size: 74px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.08;
+    }
+    .top-row {
+      position: absolute;
+      top: 320px;
+      left: 72px;
+      right: 72px;
+      height: 540px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .master-wrap {
+      width: 390px;
+      flex-shrink: 0;
+    }
+    .master-wrap img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.35));
+    }
+    .points {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pt {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 20px 24px;
+      color: #ffffff;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.22;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .pt-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f27a21;
+      flex-shrink: 0;
+    }
+    .chips {
+      position: absolute;
+      top: 930px;
+      left: 96px;
+      right: 96px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .chip {
+      background: #f27a21;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(242, 122, 33, 0.3);
+    }
+    .screen-wrap {
+      position: absolute;
+      top: 1120px;
+      left: 88px;
+      right: 88px;
+      height: 620px;
+      background: #ffffff;
+      border-radius: 34px;
+      padding: 16px;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+    }
+    .screen-wrap img {
+      width: 100%;
+      height: auto;
+      border-radius: 20px;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4-masters" data-width="1080" data-height="1920" data-duration="7">
+    <div style="position:absolute;inset:0;background:#102239;z-index:0;"></div>
+    <div class="header" id="s4-head" style="z-index:2;">
+      <div class="pill">Для майстрів і бригад</div>
+      <div class="title">Ти майстер?</div>
+    </div>
+
+    <div class="top-row">
+      <div class="master-wrap" id="s4-master">
+        <img src="assets/characters/master.png" alt="Майстер" />
+      </div>
+      <div class="points">
+        <div class="pt" id="p1"><span class="pt-dot"></span>Публікуй послуги та ціни</div>
+        <div class="pt" id="p2"><span class="pt-dot"></span>Отримай видимість на сайті, в інтернеті та AI</div>
+        <div class="pt" id="p3"><span class="pt-dot"></span>Переглядай замовлення, пиши й телефонуй</div>
+      </div>
+    </div>
+
+    <div class="chips">
+      <div class="chip" id="c1">Плитка</div>
+      <div class="chip" id="c2">Електрика</div>
+      <div class="chip" id="c3">Сантехніка</div>
+      <div class="chip" id="c4">Оздоблення</div>
+      <div class="chip" id="c5">Покрівля</div>
+    </div>
+
+    <div class="screen-wrap" id="s4-screen">
+      <img id="s4-img" src="assets/screens/full-page.png" alt="Замовлення для майстрів на Zbuduy" />
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#s4-head", { y: 36, opacity: 0 });
+    gsap.set("#s4-master", { x: -160, opacity: 0 });
+    gsap.set(["#p1", "#p2", "#p3"], { x: 80, opacity: 0 });
+    gsap.set(["#c1", "#c2", "#c3", "#c4", "#c5"], { scale: 0.6, opacity: 0 });
+    gsap.set("#s4-screen", { y: 180, opacity: 0 });
+    gsap.set("#s4-img", { y: -460 });
+
+    tl.to("#s4-head", { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1)
+      .to("#s4-master", { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.25)
+      .to("#p1", { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.6)
+      .to("#p2", { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.0)
+      .to("#p3", { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 1.4)
+      .to(["#c1", "#c2", "#c3", "#c4", "#c5"], { scale: 1, opacity: 1, duration: 0.35, stagger: 0.08, ease: "back.out(1.6)" }, 1.8)
+      .to("#s4-screen", { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 2.2)
+      .to("#s4-img", { y: -960, duration: 2.8, ease: "power1.inOut" }, 2.5)
+      .to({}, { duration: 0.2 }, 5.3);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-4-masters"] = tl;
+  </script>
+</template>

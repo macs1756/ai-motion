@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #102239;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .half {
+      position: absolute;
+      top: 0;
+      width: 540px;
+      height: 1920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 240px;
+    }
+    #left-half {
+      left: 0;
+      background: #102239;
+      color: #ffffff;
+    }
+    #right-half {
+      right: 0;
+      background: #f6f5f1;
+      color: #102239;
+    }
+    .role-tag {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 28px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+    #left-half .role-tag {
+      background: rgba(242, 122, 33, 0.2);
+      color: #ff9a4d;
+    }
+    #right-half .role-tag {
+      background: rgba(16, 34, 57, 0.1);
+      color: #102239;
+    }
+    .half-title {
+      font-size: 56px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.15;
+      padding: 0 36px;
+    }
+    .half-char {
+      margin-top: 80px;
+      width: 440px;
+      height: auto;
+      filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.22));
+    }
+    .center-bridge {
+      position: absolute;
+      left: 50%;
+      top: 1210px;
+      margin-left: -210px;
+      width: 420px;
+      padding: 28px 36px;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 24px 56px rgba(16, 34, 57, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+    .center-bridge img {
+      width: 340px;
+      height: auto;
+    }
+    .bottom-banner {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      bottom: 210px;
+      background: #f27a21;
+      color: #ffffff;
+      padding: 36px 44px;
+      border-radius: 32px;
+      text-align: center;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.25;
+      box-shadow: 0 24px 48px rgba(242, 122, 33, 0.38);
+      z-index: 12;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2-what" data-width="1080" data-height="1920" data-duration="5">
+    <div id="left-half" class="half">
+      <div class="role-tag">Майстер</div>
+      <div class="half-title">Шукаєш замовлення?</div>
+      <img class="half-char" src="assets/characters/master.png" alt="Майстер" />
+    </div>
+
+    <div id="right-half" class="half">
+      <div class="role-tag">Замовник</div>
+      <div class="half-title">Потрібен майстер?</div>
+      <img class="half-char" src="assets/characters/customer.png" alt="Замовник" />
+    </div>
+
+    <div id="bridge" class="center-bridge">
+      <img src="assets/brand/logo-transparent.png" alt="Zbuduy" />
+    </div>
+
+    <div id="banner" class="bottom-banner">
+      Замовники і будівельники в одному місці
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#left-half", { x: -540 });
+    gsap.set("#right-half", { x: 540 });
+    gsap.set("#bridge", { scale: 0, opacity: 0 });
+    gsap.set("#banner", { y: 120, opacity: 0 });
+
+    tl.to("#left-half", { x: 0, duration: 0.6, ease: "power3.out" }, 0.05)
+      .to("#right-half", { x: 0, duration: 0.6, ease: "power3.out" }, 0.05)
+      .to("#bridge", { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.9)
+      .to("#banner", { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 1.55)
+      .to("#bridge", { scale: 1.08, duration: 0.8, ease: "power1.inOut" }, 2.6)
+      .to({}, { duration: 1.6 }, 3.4);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-2-what"] = tl;
+  </script>
+</template>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #ffffff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: var(--ground);
+      }
+      #logo-wrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      /* Весь логотип 786x632 у натуральному розмірі. Зум і поява застосовуються сюди. */
+      #logo {
+        position: relative;
+        width: 786px;
+        height: 632px;
+        transform-origin: 50% 50%;
+        will-change: transform, opacity;
+      }
+      /* Дах + димохід + віконце: жорстка частина, що гойдається. */
+      #logo-roof {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 786px;
+        height: 488px;
+        will-change: transform;
+      }
+      /* Напис ZBUDUY: нерухомий. */
+      #logo-wordmark {
+        position: absolute;
+        left: 0;
+        top: 488px;
+        width: 786px;
+        height: 144px;
+      }
+      /* Дим: шар над логотипом, росте з верхівки димоходу після гойдання. */
+      #logo-smoke {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 786px;
+        height: 632px;
+        opacity: 0;
+        transform-origin: 562px 271px; /* верхівка димоходу */
+        will-change: transform, opacity;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="4"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="logo-wrap">
+        <div id="logo">
+          <img
+            id="logo-roof"
+            class="clip"
+            data-start="0"
+            data-duration="4"
+            data-track-index="0"
+            src="assets/logo2-roof.png"
+            alt=""
+          />
+          <img
+            id="logo-wordmark"
+            class="clip"
+            data-start="0"
+            data-duration="4"
+            data-track-index="1"
+            src="assets/logo2-wordmark.png"
+            alt="ZBUDUY"
+          />
+          <img
+            id="logo-smoke"
+            class="clip"
+            data-start="0"
+            data-duration="4"
+            data-track-index="2"
+            src="assets/logo2-smoke.png"
+            alt=""
+          />
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const logoEl = document.getElementById("logo");
+      const roofEl = document.getElementById("logo-roof");
+      const smokeEl = document.getElementById("logo-smoke");
+
+      // Кожен стан веде власний таймлайн-твін; render() збирає їх разом.
+      const fade = { p: 0 }; // поява логотипу з прозорості
+      const zoom = { p: 0 }; // масштаб 100 -> 1
+      const rock = { t: 0 }; // гойдання даху
+      const smoke = { p: 0 }; // поява диму
+
+      const FADE_DUR = 0.2;
+
+      const ZOOM_FROM = 100;
+      const ZOOM_TO = 1;
+      const ZOOM_DUR = 1.2;
+
+      // Гойдання: спочатку навколо правої опори, потім навколо лівої (після зуму).
+      const ROCK_START = 1.2;
+      const RIGHT_DUR = 0.7;
+      const LEFT_DUR = 0.7;
+      const ROCK_DUR = RIGHT_DUR + LEFT_DUR;
+      const RIGHT_AMP = 9; // градуси
+      const LEFT_AMP = 9; // градуси
+
+      // Опори даху в системі логотипу (px): низ лівого і правого схилу з PNG.
+      const PIVOT_RIGHT = "661px 479px";
+      const PIVOT_LEFT = "116px 478px";
+
+      // Дим: після гойдання з'являється з нуля до повного, росте від верхівки димоходу.
+      const SMOKE_START = ROCK_START + ROCK_DUR; // 2.6 с
+      const SMOKE_DUR = 1.2;
+      const SMOKE_RISE = 50; // px: з якої висоти піднімається дим
+      const SMOKE_BLUR = 14; // px: розмиття на старті
+      const SMOKE_SWAY = 8; // px: легкий зсув вбік і назад
+
+      function rockState(t) {
+        if (t <= 0) return { angle: 0, origin: PIVOT_RIGHT };
+        if (t < RIGHT_DUR) {
+          return { angle: RIGHT_AMP * Math.sin(Math.PI * (t / RIGHT_DUR)), origin: PIVOT_RIGHT };
+        }
+        const u = Math.min(1, (t - RIGHT_DUR) / LEFT_DUR);
+        return { angle: -LEFT_AMP * Math.sin(Math.PI * u), origin: PIVOT_LEFT };
+      }
+
+      function render() {
+        const s = Math.pow(ZOOM_FROM, 1 - zoom.p) * Math.pow(ZOOM_TO, zoom.p);
+        logoEl.style.transform = "scale(" + s + ")";
+        logoEl.style.opacity = String(fade.p);
+
+        const r = rockState(rock.t);
+        roofEl.style.transformOrigin = r.origin;
+        roofEl.style.transform = "rotate(" + r.angle + "deg)";
+
+        // Дим: піднімається знизу з розмиття, стає чітким і легко зсувається вбік.
+        const e = smoke.p;
+        smokeEl.style.opacity = String(Math.min(1, e * 1.6));
+        smokeEl.style.filter = "blur(" + (SMOKE_BLUR * (1 - e)).toFixed(2) + "px)";
+        smokeEl.style.transform =
+          "translate(" +
+          (SMOKE_SWAY * Math.sin(Math.PI * e)).toFixed(2) +
+          "px, " +
+          (SMOKE_RISE * (1 - e)).toFixed(2) +
+          "px)";
+      }
+
+      tl.fromTo(
+        fade,
+        { p: 0 },
+        { p: 1, duration: FADE_DUR, ease: "power1.out", onUpdate: render, onReverseComplete: render },
+        0,
+      );
+
+      tl.fromTo(
+        zoom,
+        { p: 0 },
+        { p: 1, duration: ZOOM_DUR, ease: "power3.out", onUpdate: render, onReverseComplete: render },
+        0,
+      );
+
+      tl.fromTo(
+        rock,
+        { t: 0 },
+        { t: ROCK_DUR, duration: ROCK_DUR, ease: "none", onUpdate: render, onReverseComplete: render },
+        ROCK_START,
+      );
+
+      tl.fromTo(
+        smoke,
+        { p: 0 },
+        { p: 1, duration: SMOKE_DUR, ease: "power2.out", onUpdate: render, onReverseComplete: render },
+        SMOKE_START,
+      );
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+      render();
+    </script>
+  </body>
+</html>

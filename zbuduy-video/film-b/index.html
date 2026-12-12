@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="uk" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --navy: #102239;
+        --navy2: #0c335f;
+        --orange: #f3680f;
+        --off: #f6f5f1;
+        --white: #ffffff;
+        --grey: #4a5566;
+        --orange-light: #c94a08;
+        --line: #dce2e8;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      /* Safe area: x 120–888; below y 840 the right edge is 780 */
+      .clip { position: absolute; left: 120px; width: 660px; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .bg-navy { background: var(--navy); }
+      .bg-off { background: var(--off); }
+      .label-light { font-weight: 700; font-size: 34px; line-height: 44px; letter-spacing: 0.12em; color: var(--orange-light); white-space: nowrap; }
+      .label { font-weight: 700; font-size: 34px; line-height: 44px; letter-spacing: 0.12em; color: var(--orange); white-space: nowrap; }
+      .h { font-weight: 700; font-size: 66px; line-height: 80px; color: var(--white); }
+      .h-navy { color: var(--navy); }
+      .body { font-weight: 400; font-size: 38px; line-height: 52px; color: var(--grey); }
+      .q { font-weight: 700; font-size: 52px; line-height: 68px; color: var(--navy); }
+      .q-white { color: var(--white); }
+      .attr { font-weight: 400; font-size: 32px; line-height: 44px; color: var(--orange); }
+      .photo { position: absolute; left: 0; top: 260px; width: 1080px; height: 608px; object-fit: cover; display: block; }
+      .card {
+        background: var(--white);
+        border: 2px solid var(--line);
+        border-radius: 20px;
+        padding: 48px;
+        width: 660px;
+        box-shadow: rgba(16, 34, 57, 0.08) 0px 6px 24px 0px;
+      }
+      .card-tag { font-weight: 700; font-size: 30px; line-height: 40px; color: var(--orange-light); letter-spacing: 0.06em; }
+      .card-title { font-weight: 700; font-size: 52px; line-height: 64px; color: var(--navy); margin-top: 16px; }
+      .card-price { font-weight: 700; font-size: 84px; line-height: 96px; color: var(--orange); margin-top: 40px; }
+      .card-meta { font-weight: 400; font-size: 32px; line-height: 44px; color: var(--grey); margin-top: 12px; }
+      .step { font-weight: 700; font-size: 40px; line-height: 84px; color: var(--white); white-space: nowrap; }
+      .step b { color: var(--orange); margin-right: 22px; }
+      .plate { background: var(--off); border-radius: 28px; padding: 56px; width: 760px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920">
+      <!-- Scene 1: before (0–3.5 s) -->
+      <div id="bg1" class="clip full bg-navy" data-start="0" data-duration="3.5" data-track-index="0"></div>
+      <div id="b1a" class="clip" data-start="0" data-duration="3.5" data-track-index="1" style="top: 300px">
+        <div class="label">РАНІШЕ</div>
+      </div>
+      <div id="b1b" class="clip" data-start="0" data-duration="3.5" data-track-index="1" style="top: 380px">
+        <div class="h">Дзвінки знайомим.</div>
+      </div>
+      <div id="b1c" class="clip" data-start="0.6" data-duration="2.9" data-track-index="1" style="top: 560px">
+        <div class="in h">Десятки повідомлень.</div>
+      </div>
+      <div id="b1d" class="clip" data-start="1.6" data-duration="1.9" data-track-index="1" style="top: 740px">
+        <div class="in h">Тижні чекання.</div>
+      </div>
+
+      <!-- Scene 2: problems (3.5–7.5 s) -->
+      <div id="bg2" class="clip full bg-off" data-start="3.5" data-duration="4" data-track-index="0"></div>
+      <div id="b2a" class="clip" data-start="3.6" data-duration="3.9" data-track-index="1" style="top: 300px">
+        <div class="in label-light">ЯК ЗАЗВИЧАЙ</div>
+      </div>
+      <div id="b2b" class="clip" data-start="3.8" data-duration="3.7" data-track-index="1" style="top: 380px">
+        <div class="in q">Пошук майстра тільки через знайомих</div>
+      </div>
+      <div id="b2c" class="clip" data-start="4.6" data-duration="2.9" data-track-index="1" style="top: 600px">
+        <div class="in q">Повідомлення в чатах без відповіді</div>
+      </div>
+      <div id="b2d" class="clip" data-start="5.4" data-duration="2.1" data-track-index="1" style="top: 820px">
+        <div class="in q">Ціни невідомі до зустрічі</div>
+      </div>
+
+      <!-- Scene 3: now (7.5–10.5 s) -->
+      <div id="bg3" class="clip full bg-navy" data-start="7.5" data-duration="3" data-track-index="0"></div>
+      <div id="b3a" class="clip" data-start="7.6" data-duration="2.9" data-track-index="1" style="top: 380px">
+        <div class="in label">ТЕПЕР</div>
+      </div>
+      <div id="b3b" class="clip" data-start="7.9" data-duration="2.6" data-track-index="1" style="top: 440px">
+        <div class="in h">Одне оголошення з бюджетом</div>
+      </div>
+      <div id="b3c" class="clip" data-start="8.8" data-duration="1.7" data-track-index="1" style="top: 800px">
+        <div class="in body" style="color: var(--off)">Майстри й бригади самі відгукуються.</div>
+      </div>
+
+      <!-- Scene 4: contract (10.5–14.5 s) -->
+      <div id="bg4" class="clip full bg-off" data-start="10.5" data-duration="4" data-track-index="0"></div>
+      <img id="ph-contract" class="clip photo" data-start="10.6" data-duration="3.9" data-track-index="1" src="assets/photo-contract.webp" />
+      <div id="b4a" class="clip" data-start="10.8" data-duration="3.7" data-track-index="1" style="top: 920px">
+        <div class="in label-light">ОПИС І БЮДЖЕТ</div>
+      </div>
+      <div id="b4b" class="clip" data-start="11" data-duration="3.5" data-track-index="1" style="top: 980px">
+        <div class="in q">Робота, ціна і місто видно одразу</div>
+      </div>
+
+      <!-- Scene 5: offers (14.5–18.5 s) -->
+      <div id="bg5" class="clip full bg-navy" data-start="14.5" data-duration="4" data-track-index="0"></div>
+      <img id="ph-brick" class="clip photo" data-start="14.6" data-duration="3.9" data-track-index="1" src="assets/photo-bricklayer.webp" />
+      <div id="b5a" class="clip" data-start="14.8" data-duration="3.7" data-track-index="1" style="top: 920px">
+        <div class="in label">ПРОПОЗИЦІЇ</div>
+      </div>
+      <div id="b5b" class="clip" data-start="15" data-duration="3.5" data-track-index="1" style="top: 980px">
+        <div class="in q q-white">Майстри й бригади пишуть у вашому місті</div>
+      </div>
+
+      <!-- Scene 6: review 1 (18.5–23 s) -->
+      <div id="bg6" class="clip full bg-off" data-start="18.5" data-duration="4.5" data-track-index="0"></div>
+      <div id="b6a" class="clip" data-start="18.7" data-duration="4.3" data-track-index="1" style="top: 300px">
+        <div class="in label-light">ВІДГУКИ</div>
+      </div>
+      <div id="b6q" class="clip" data-start="18.7" data-duration="4.3" data-track-index="1" style="top: 380px">
+        <div class="in q">Раніше заявки йшли лише через знайомих. Тепер за місяць маємо п'ять-шість нових об'єктів на заміну вікон.</div>
+      </div>
+      <div id="b6n" class="clip" data-start="21.2" data-duration="2.3" data-track-index="1" style="top: 900px">
+        <div class="in attr" style="color: var(--grey)">Монтаж вікон, Івано-Франківськ</div>
+      </div>
+
+      <!-- Scene 7: review 2 (23–27 s) -->
+      <div id="bg7" class="clip full bg-navy" data-start="23" data-duration="4" data-track-index="0"></div>
+      <div id="b7q" class="clip" data-start="23.2" data-duration="3.8" data-track-index="1" style="top: 640px">
+        <div class="in q q-white">Порівняла кілька профілів з фото робіт і відгуками, обрала майстра за день.</div>
+      </div>
+      <div id="b7n" class="clip" data-start="25.2" data-duration="1.8" data-track-index="1" style="top: 1000px">
+        <div class="in attr">Замовниця</div>
+      </div>
+
+      <!-- Scene 8: end card (27–32 s) -->
+      <div id="bg8" class="clip full bg-off" data-start="27" data-duration="5" data-track-index="0"></div>
+      <div id="b8logo" class="clip" data-start="27.1" data-duration="4.9" data-track-index="1" style="top: 360px; width: 700px">
+        <img class="in" src="assets/logo-zbuduy.png" style="width: 700px; height: auto; display: block" />
+      </div>
+      <div id="b8t" class="clip" data-start="27.6" data-duration="4.4" data-track-index="1" style="top: 900px">
+        <div class="in q" style="font-size: 56px; line-height: 68px">Збудуй разом з перевіреними майстрами</div>
+      </div>
+      <div id="b8u" class="clip" data-start="28.4" data-duration="3.6" data-track-index="1" style="top: 1140px">
+        <div class="in label-light" style="font-size: 58px; letter-spacing: 0.02em; line-height: 70px">zbuduy.com</div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const wipeIn = (sel, at, dur = 0.45) =>
+        tl.fromTo(sel, { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: dur, ease: "power3.out" }, at);
+      const reveal = (sel, at, dur = 0.6) =>
+        tl.fromTo(sel, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: dur, ease: "power3.out" }, at);
+
+      // Scene 1
+      wipeIn("#b1c .in", 0.6, 0.5);
+      wipeIn("#b1d .in", 1.6, 0.5);
+
+      // Scene 2
+      wipeIn("#b2a .in", 3.6, 0.35);
+      wipeIn("#b2b .in", 3.8, 0.6);
+      wipeIn("#b2c .in", 4.6, 0.6);
+      wipeIn("#b2d .in", 5.4, 0.6);
+
+      // Scene 3
+      wipeIn("#b3a .in", 7.6, 0.35);
+      wipeIn("#b3b .in", 7.9, 0.6);
+      wipeIn("#b3c .in", 8.8, 0.45);
+
+      // Scene 4
+      reveal("#ph-contract", 10.6, 0.6);
+      wipeIn("#b4a .in", 10.8, 0.35);
+      wipeIn("#b4b .in", 11.0, 0.6);
+
+      // Scene 5
+      reveal("#ph-brick", 14.6, 0.6);
+      wipeIn("#b5a .in", 14.8, 0.35);
+      wipeIn("#b5b .in", 15.0, 0.6);
+
+      // Scene 6
+      wipeIn("#b6a .in", 18.7, 0.35);
+      wipeIn("#b6q .in", 18.7, 0.7);
+      wipeIn("#b6n .in", 21.2, 0.45);
+
+      // Scene 7
+      wipeIn("#b7q .in", 23.2, 0.7);
+      wipeIn("#b7n .in", 25.2, 0.4);
+
+      // Scene 8
+      wipeIn("#b8logo .in", 27.1, 0.6);
+      wipeIn("#b8t .in", 27.6, 0.6);
+      wipeIn("#b8u .in", 28.4, 0.4);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

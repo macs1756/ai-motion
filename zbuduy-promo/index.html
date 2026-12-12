@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zbuduy — Промо-ролик</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --navy: #102239;
+        --navy-mid: #1a3556;
+        --orange: #f27a21;
+        --orange-light: #ff9a4d;
+        --bg: #f6f5f1;
+        --card: #ffffff;
+        --border: #dce2e8;
+        --muted: #5a6b82;
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-width="1080"
+      data-height="1920"
+      data-duration="35"
+    >
+      <div
+        id="scene-1"
+        class="clip scene-host"
+        data-start="0"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-composition-id="scene-1-hook"
+        data-composition-src="compositions/scene-1-hook.html"
+      ></div>
+      <div
+        id="scene-2"
+        class="clip scene-host"
+        data-start="4"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-composition-id="scene-2-what"
+        data-composition-src="compositions/scene-2-what.html"
+      ></div>
+      <div
+        id="scene-3"
+        class="clip scene-host"
+        data-start="8"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-composition-id="scene-3-customers"
+        data-composition-src="compositions/scene-3-customers.html"
+      ></div>
+      <div
+        id="scene-4"
+        class="clip scene-host"
+        data-start="13.5"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-composition-id="scene-4-masters"
+        data-composition-src="compositions/scene-4-masters.html"
+      ></div>
+      <div
+        id="scene-5"
+        class="clip scene-host"
+        data-start="19"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-composition-id="scene-5-trades"
+        data-composition-src="compositions/scene-5-trades.html"
+      ></div>
+      <div
+        id="scene-6"
+        class="clip scene-host"
+        data-start="24"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-composition-id="scene-6-benefits"
+        data-composition-src="compositions/scene-6-benefits.html"
+      ></div>
+      <div
+        id="scene-7"
+        class="clip scene-host"
+        data-start="29"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-composition-id="scene-7-cta"
+        data-composition-src="compositions/scene-7-cta.html"
+      ></div>
+
+      <!-- SFX transitions & pops -->
+      <audio id="sfx-w1" data-start="3.8" data-duration="0.55" data-volume="0.65" data-track-index="2" src="assets/sfx/whoosh.mp3"></audio>
+      <audio id="sfx-w2" data-start="7.8" data-duration="0.55" data-volume="0.65" data-track-index="2" src="assets/sfx/whoosh.mp3"></audio>
+      <audio id="sfx-w3" data-start="13.3" data-duration="0.55" data-volume="0.65" data-track-index="2" src="assets/sfx/whoosh.mp3"></audio>
+      <audio id="sfx-w4" data-start="18.8" data-duration="0.55" data-volume="0.65" data-track-index="2" src="assets/sfx/whoosh.mp3"></audio>
+      <audio id="sfx-w5" data-start="23.8" data-duration="0.55" data-volume="0.65" data-track-index="2" src="assets/sfx/whoosh.mp3"></audio>
+      <audio id="sfx-w6" data-start="28.8" data-duration="0.55" data-volume="0.65" data-track-index="2" src="assets/sfx/whoosh.mp3"></audio>
+
+      <audio id="sfx-p1" data-start="1.1" data-duration="0.5" data-volume="0.5" data-track-index="3" src="assets/sfx/pop-soft.mp3"></audio>
+      <audio id="sfx-p2" data-start="9.2" data-duration="0.5" data-volume="0.5" data-track-index="3" src="assets/sfx/pop-soft.mp3"></audio>
+      <audio id="sfx-p3" data-start="14.7" data-duration="0.5" data-volume="0.5" data-track-index="3" src="assets/sfx/pop-soft.mp3"></audio>
+      <audio id="sfx-p4" data-start="20.0" data-duration="0.5" data-volume="0.5" data-track-index="3" src="assets/sfx/pop-soft.mp3"></audio>
+      <audio id="sfx-p5" data-start="25.2" data-duration="0.5" data-volume="0.5" data-track-index="3" src="assets/sfx/pop-soft.mp3"></audio>
+      <audio id="sfx-p6" data-start="30.8" data-duration="0.5" data-volume="0.55" data-track-index="3" src="assets/sfx/pop-soft.mp3"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 35 });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

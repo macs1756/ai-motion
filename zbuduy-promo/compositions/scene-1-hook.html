@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: linear-gradient(165deg, #f6f5f1 0%, #eaeef4 100%);
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .bg-circle {
+      position: absolute;
+      width: 900px;
+      height: 900px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 122, 33, 0.14) 0%, rgba(242, 122, 33, 0) 70%);
+      left: 90px;
+      top: 460px;
+    }
+    .top-copy {
+      position: absolute;
+      top: 390px;
+      left: 96px;
+      right: 96px;
+      text-align: center;
+      z-index: 5;
+    }
+    .headline-1 {
+      font-size: 76px;
+      font-weight: 800;
+      color: #102239;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .headline-2 {
+      margin-top: 16px;
+      font-size: 76px;
+      font-weight: 800;
+      color: #f27a21;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .stage {
+      position: absolute;
+      top: 720px;
+      left: 0;
+      width: 1080px;
+      height: 960px;
+      z-index: 3;
+    }
+    .char {
+      position: absolute;
+      bottom: 40px;
+      width: 500px;
+      height: auto;
+      filter: drop-shadow(0 28px 36px rgba(16, 34, 57, 0.18));
+    }
+    #master-img {
+      left: 30px;
+    }
+    #customer-img {
+      right: 30px;
+    }
+    .q-badge {
+      position: absolute;
+      left: 50%;
+      top: -60px;
+      margin-left: -140px;
+      width: 280px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      filter: drop-shadow(0 14px 24px rgba(243, 104, 15, 0.25));
+    }
+    .q-badge img {
+      width: 230px;
+      height: auto;
+    }
+    .logo-card {
+      position: absolute;
+      left: 50%;
+      top: 70px;
+      margin-left: -190px;
+      width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 8;
+    }
+    .logo-card img {
+      width: 380px;
+      height: auto;
+      filter: drop-shadow(0 14px 24px rgba(16, 34, 57, 0.14));
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1-hook" data-width="1080" data-height="1920" data-duration="5">
+    <div class="bg-circle" id="bg-glow"></div>
+
+    <div class="top-copy">
+      <div class="headline-1" id="h1">Шукаєш роботу?</div>
+      <div class="headline-2" id="h2">Або майстра?</div>
+    </div>
+
+    <div class="stage" data-layout-allow-overlap="true">
+      <img id="master-img" class="char" src="assets/characters/master.png" alt="Майстер" />
+      <img id="customer-img" class="char" src="assets/characters/customer.png" alt="Замовник" />
+      <div id="q-mark" class="q-badge">
+        <img src="assets/brand/qmark-3d.png" alt="?" />
+      </div>
+    </div>
+
+    <div id="logo-card" class="logo-card">
+      <img src="assets/brand/logo-transparent.png" alt="Zbuduy" />
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#h1", { y: 40, opacity: 0 });
+    gsap.set("#h2", { y: 40, opacity: 0 });
+    gsap.set("#master-img", { x: -320, opacity: 0 });
+    gsap.set("#customer-img", { x: 320, opacity: 0 });
+    gsap.set("#q-mark", { scale: 0, rotation: -18, opacity: 0 });
+    gsap.set("#logo-card", { y: -60, scale: 0.85, opacity: 0 });
+
+    tl.to("#h1", { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.15)
+      .to("#master-img", { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.25)
+      .to("#h2", { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, 0.7)
+      .to("#customer-img", { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.8)
+      .to("#q-mark", { scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: "back.out(1.7)" }, 1.25)
+      .to("#master-img", { x: 22, duration: 0.65, ease: "power2.inOut" }, 2.0)
+      .to("#customer-img", { x: -22, duration: 0.65, ease: "power2.inOut" }, 2.0)
+      .to("#q-mark", { scale: 0.72, duration: 0.5, ease: "power2.out" }, 2.1)
+      .to("#logo-card", { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power3.out" }, 2.3)
+      .to({}, { duration: 1.15 }, 2.85);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-1-hook"] = tl;
+  </script>
+</template>

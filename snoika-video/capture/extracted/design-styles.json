@@ -1,0 +1,384 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "Poppins",
+      "fontSize": "58px",
+      "fontWeight": "700",
+      "lineHeight": "60.9px",
+      "letterSpacing": "normal",
+      "color": "#F2F1F8",
+      "sampleText": "The best all-in-one platform for AI search"
+    },
+    {
+      "role": "heading",
+      "fontFamily": "Poppins",
+      "fontSize": "48px",
+      "fontWeight": "700",
+      "lineHeight": "48px",
+      "letterSpacing": "normal",
+      "color": "#1A1528",
+      "sampleText": "Ready to see how AI talks about your brand?"
+    },
+    {
+      "role": "body",
+      "fontFamily": "Poppins",
+      "fontSize": "28px",
+      "fontWeight": "700",
+      "lineHeight": "33.6px",
+      "letterSpacing": "normal",
+      "color": "#14112E",
+      "sampleText": "72.4% ↑ 8.2%"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "Poppins",
+      "fontSize": "18px",
+      "fontWeight": "700",
+      "lineHeight": "28px",
+      "letterSpacing": "normal",
+      "color": "#FFFFFF",
+      "sampleText": "Content map"
+    },
+    {
+      "role": "heading-3",
+      "fontFamily": "Poppins",
+      "fontSize": "17px",
+      "fontWeight": "600",
+      "lineHeight": "23.8px",
+      "letterSpacing": "-0.4px",
+      "color": "#0A0A0A",
+      "sampleText": "AI Visibility Dashboard"
+    },
+    {
+      "role": "link",
+      "fontFamily": "Poppins",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "letterSpacing": "normal",
+      "color": "#1A1528",
+      "sampleText": ""
+    }
+  ],
+  "spacing": {
+    "observed": [
+      2,
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      26,
+      28
+    ],
+    "baseUnit": 8
+  },
+  "radius": [
+    "12px",
+    "16px",
+    "999px",
+    "9999px"
+  ],
+  "shadows": [
+    {
+      "value": "rgba(26, 21, 40, 0.06) 0px 1px 3px 0px, rgba(26, 21, 40, 0.04) 0px 8px 24px 0px",
+      "count": 23
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.4) 0px 18px 40px 0px",
+      "count": 2
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.45) 0px 40px 80px 0px, rgba(255, 255, 255, 0.04) 0px 0px 0px 8px",
+      "count": 1
+    },
+    {
+      "value": "rgba(61, 37, 131, 0.25) 0px 4px 24px -4px",
+      "count": 1
+    },
+    {
+      "value": "rgba(78, 120, 242, 0.28) 0px 12px 30px 0px",
+      "count": 1
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Book a Call",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "0px 22px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgba(255, 255, 255, 0.28)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "height": "46px"
+    },
+    {
+      "label": "Start free trial",
+      "background": "transparent",
+      "backgroundImage": "linear-gradient(90deg, rgb(74, 51, 176), rgb(78, 156, 242))",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "0px 24px",
+      "borderRadius": "9999px",
+      "border": "0px none rgb(255, 255, 255)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "height": "46px"
+    },
+    {
+      "label": "Start free trial",
+      "background": "transparent",
+      "backgroundImage": "linear-gradient(90deg, rgb(74, 51, 176), rgb(78, 156, 242))",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "0px 30px",
+      "borderRadius": "999px",
+      "border": "0px none rgb(255, 255, 255)",
+      "boxShadow": "rgba(78, 120, 242, 0.28) 0px 12px 30px 0px",
+      "fontSize": "17px",
+      "fontWeight": "600",
+      "height": "56px"
+    },
+    {
+      "label": "Book a Call",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#FFFFFF",
+      "padding": "0px 30px",
+      "borderRadius": "999px",
+      "border": "1px solid rgba(255, 255, 255, 0.3)",
+      "boxShadow": "none",
+      "fontSize": "17px",
+      "fontWeight": "600",
+      "height": "56px"
+    },
+    {
+      "label": "Book a Call",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1A1528",
+      "padding": "14px 28px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgb(229, 227, 237)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "600",
+      "height": "50px"
+    },
+    {
+      "label": "AI Reports",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#3D2583",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(61, 37, 131)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": "52px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1A1528",
+      "padding": "0px",
+      "borderRadius": "18px",
+      "border": "1px solid rgba(255, 255, 255, 0.14)",
+      "boxShadow": "rgba(0, 0, 0, 0.45) 0px 40px 80px 0px, rgba(255, 255, 255, 0.04) 0px 0px 0px 8px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "440px"
+    },
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#0A0A0A",
+      "padding": "26px",
+      "borderRadius": "14px",
+      "border": "1px solid rgb(229, 229, 229)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "height": "540px"
+    },
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#0A0A0A",
+      "padding": "10px 12px",
+      "borderRadius": "10px",
+      "border": "1px solid rgb(229, 229, 229)",
+      "boxShadow": "none",
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "height": "95.7656px"
+    },
+    {
+      "label": "card",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#1A1528",
+      "padding": "28px",
+      "borderRadius": "16px",
+      "border": "1px solid rgb(229, 227, 237)",
+      "boxShadow": "rgba(26, 21, 40, 0.06) 0px 1px 3px 0px, rgba(26, 21, 40, 0.04) 0px 8px 24px 0px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "252px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "transparent",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#1A1528",
+    "padding": "0px",
+    "borderRadius": "0px",
+    "border": "",
+    "boxShadow": "none",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "height": "79px"
+  },
+  "chips": [
+    {
+      "label": "Add to Preferred Sources",
+      "background": "#FFFFFF",
+      "color": "#E4E2F0",
+      "padding": "0px 18px",
+      "borderRadius": "999px",
+      "border": "1px solid rgba(255, 255, 255, 0.22)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "height": "44px"
+    },
+    {
+      "label": "See the whole platform",
+      "background": "#FFFFFF",
+      "color": "#1A1528",
+      "padding": "0px 24px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgb(229, 227, 237)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "height": "44px"
+    },
+    {
+      "label": "Plan",
+      "background": "#FFFFFF",
+      "color": "#FFFFFF",
+      "padding": "4px 10px",
+      "borderRadius": "9999px",
+      "border": "1px solid rgba(255, 255, 255, 0.08)",
+      "boxShadow": "none",
+      "fontSize": "10px",
+      "fontWeight": "600",
+      "height": "25px"
+    },
+    {
+      "label": "1",
+      "background": "#3D2583",
+      "color": "#FFFFFF",
+      "padding": "0px",
+      "borderRadius": "9999px",
+      "border": "0px solid rgb(229, 227, 237)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "700",
+      "height": "36px"
+    }
+  ],
+  "statCells": [
+    {
+      "background": "#FFFFFF",
+      "borderRadius": "16px",
+      "border": "0px solid rgb(229, 227, 237)",
+      "boxShadow": "rgba(0, 0, 0, 0.4) 0px 18px 40px 0px",
+      "numberFontSize": "28px",
+      "numberFontWeight": "700",
+      "numberColor": "#14112E"
+    }
+  ],
+  "tabs": [
+    {
+      "label": "AI Reports",
+      "background": "transparent",
+      "color": "#3D2583",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(61, 37, 131)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": "52px"
+    },
+    {
+      "label": "Content",
+      "background": "transparent",
+      "color": "#6D6A81",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(109, 106, 129)",
+      "boxShadow": "none",
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": "52px"
+    }
+  ],
+  "backgrounds": [
+    {
+      "value": "radial-gradient(70% 55% at 30% 0%, rgba(82, 56, 187, 0.45), rgba(0, 0, 0, 0) 70%), radial-gradient(50% 45% at 85% 40%, rgba(78, 140, 242, 0.16), rgba(0, 0, 0, 0) 70%), none",
+      "area": 1668180
+    },
+    {
+      "value": "radial-gradient(60% 40% at 50% 0%, rgba(61, 37, 131, 0.06), rgba(0, 0, 0, 0))",
+      "area": 1494240
+    },
+    {
+      "value": "radial-gradient(50% 60% at 50% 40%, rgba(127, 59, 237, 0.35), rgba(146, 52, 234, 0.15) 40%, rgba(0, 0, 0, 0) 70%)",
+      "area": 770000
+    },
+    {
+      "value": "radial-gradient(50% 60% at 50% 40%, rgba(127, 59, 237, 0.25), rgba(146, 52, 234, 0.1) 40%, rgba(0, 0, 0, 0) 70%)",
+      "area": 770000
+    },
+    {
+      "value": "radial-gradient(rgba(61, 37, 131, 0.05), rgba(0, 0, 0, 0) 70%)",
+      "area": 280000
+    },
+    {
+      "value": "radial-gradient(rgba(61, 37, 131, 0.04), rgba(0, 0, 0, 0) 70%)",
+      "area": 240000
+    }
+  ],
+  "glass": []
+}

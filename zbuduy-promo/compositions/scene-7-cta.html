@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #f6f5f1;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .house-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 980px;
+      overflow: hidden;
+    }
+    .house-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform-origin: center center;
+    }
+    .house-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 360px;
+      background: linear-gradient(180deg, rgba(246, 245, 241, 0) 0%, #f6f5f1 100%);
+    }
+    .chars-row {
+      position: absolute;
+      top: 520px;
+      left: 0;
+      right: 0;
+      height: 540px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+      z-index: 4;
+    }
+    .chars-row img {
+      width: 410px;
+      height: auto;
+      filter: drop-shadow(0 24px 36px rgba(16, 34, 57, 0.22));
+    }
+    .cta-panel {
+      position: absolute;
+      top: 1060px;
+      left: 88px;
+      right: 88px;
+      background: #ffffff;
+      border-radius: 44px;
+      padding: 54px 48px;
+      text-align: center;
+      box-shadow: 0 32px 72px rgba(16, 34, 57, 0.16);
+      z-index: 6;
+    }
+    .cta-logo {
+      width: 420px;
+      height: auto;
+      margin: 0 auto 24px;
+      display: block;
+    }
+    .cta-sub {
+      font-size: 40px;
+      font-weight: 800;
+      color: #102239;
+      line-height: 1.25;
+      margin-bottom: 36px;
+    }
+    .cta-url {
+      display: inline-block;
+      background: #f27a21;
+      color: #ffffff;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      padding: 24px 64px;
+      border-radius: 999px;
+      box-shadow: 0 20px 44px rgba(242, 122, 33, 0.42);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-7-cta" data-width="1080" data-height="1920" data-duration="7">
+    <div class="house-bg">
+      <img id="house-img" src="assets/characters/house.jpg" alt="Завершений будинок" />
+      <div class="house-fade"></div>
+    </div>
+
+    <div class="chars-row">
+      <img id="f-master" src="assets/characters/master.png" alt="Майстер" />
+      <img id="f-customer" src="assets/characters/customer.png" alt="Замовник" />
+    </div>
+
+    <div class="cta-panel" id="cta-panel">
+      <img class="cta-logo" src="assets/brand/logo-transparent.png" alt="ZBUDUY" />
+      <div class="cta-sub">
+        Шукаєш майстра чи роботу?<br />Починай із Zbuduy!
+      </div>
+      <div class="cta-url" id="cta-url">zbuduy.com</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#house-img", { scale: 1.18 });
+    gsap.set("#f-master", { x: -120, opacity: 0 });
+    gsap.set("#f-customer", { x: 120, opacity: 0 });
+    gsap.set("#cta-panel", { y: 140, opacity: 0 });
+    gsap.set("#cta-url", { scale: 0.85 });
+
+    tl.to("#house-img", { scale: 1.0, duration: 3.6, ease: "power2.out" }, 0)
+      .to("#f-master", { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.35)
+      .to("#f-customer", { x: 0, opacity: 1, duration: 0.65, ease: "power3.out" }, 0.45)
+      .to("#cta-panel", { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, 1.1)
+      .to("#cta-url", { scale: 1.04, duration: 0.4, ease: "back.out(1.7)" }, 1.8)
+      .to("#cta-url", { scale: 1.0, duration: 0.35, ease: "power2.out" }, 2.2)
+      .to({}, { duration: 4.45 }, 2.55);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-7-cta"] = tl;
+  </script>
+</template>

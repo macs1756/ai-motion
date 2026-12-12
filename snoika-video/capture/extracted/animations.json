@@ -1,0 +1,392 @@
+{
+  "summary": {
+    "webAnimations": 16,
+    "cssDeclarations": 145,
+    "scrollTargets": 135,
+    "cdpAnimations": 77,
+    "canvases": 0
+  },
+  "namedAnimations": [
+    "sncc-trackFill",
+    "sncc-cnt",
+    "sncc-reveal",
+    "sncc-rowRise"
+  ],
+  "scrollTriggeredElements": 135,
+  "representativeAnimations": [
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-trackFill",
+      "targetSelector": "span.tab-track",
+      "targetRect": {
+        "x": 385,
+        "y": 1926.984375,
+        "width": 141.705810546875,
+        "height": 2,
+        "top": 1926.984375,
+        "right": 526.705810546875,
+        "bottom": 1928.984375,
+        "left": 385
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "scaleX(0)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "linear",
+          "composite": "auto",
+          "transform": "scaleX(1)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 5500,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n74",
+      "targetRect": {
+        "x": 652,
+        "y": 2122.96875,
+        "width": 22.421875,
+        "height": 23.796875,
+        "top": 2122.96875,
+        "right": 674.421875,
+        "bottom": 2146.765625,
+        "left": 652
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n156",
+      "targetRect": {
+        "x": 766.25,
+        "y": 2122.96875,
+        "width": 33.640625,
+        "height": 23.796875,
+        "top": 2122.96875,
+        "right": 799.890625,
+        "bottom": 2146.765625,
+        "left": 766.25
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n81",
+      "targetRect": {
+        "x": 848.171875,
+        "y": 2122.96875,
+        "width": 22.421875,
+        "height": 23.796875,
+        "top": 2122.96875,
+        "right": 870.59375,
+        "bottom": 2146.765625,
+        "left": 848.171875
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n88",
+      "targetRect": {
+        "x": 949.5,
+        "y": 2122.96875,
+        "width": 22.421875,
+        "height": 23.796875,
+        "top": 2122.96875,
+        "right": 971.921875,
+        "bottom": 2146.765625,
+        "left": 949.5
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n32",
+      "targetRect": {
+        "x": 1041.078125,
+        "y": 2122.96875,
+        "width": 22.421875,
+        "height": 23.796875,
+        "top": 2122.96875,
+        "right": 1063.5,
+        "bottom": 2146.765625,
+        "left": 1041.078125
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n2",
+      "targetRect": {
+        "x": 1160.296875,
+        "y": 2122.96875,
+        "width": 11.203125,
+        "height": 23.796875,
+        "top": 2122.96875,
+        "right": 1171.5,
+        "bottom": 2146.765625,
+        "left": 1160.296875
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n74",
+      "targetRect": {
+        "x": 736.78125,
+        "y": 2171.765625,
+        "width": 34.296875,
+        "height": 36.390625,
+        "top": 2171.765625,
+        "right": 771.078125,
+        "bottom": 2208.15625,
+        "left": 736.78125
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-reveal",
+      "targetSelector": "svg",
+      "targetRect": {
+        "x": 660,
+        "y": 2216.15625,
+        "width": 536,
+        "height": 231.4375,
+        "top": 2216.15625,
+        "right": 1196,
+        "bottom": 2447.59375,
+        "left": 660
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "composite": "replace",
+          "clipPath": "inset(0px 100% 0px 0px)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+          "composite": "auto",
+          "clipPath": "inset(0px)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 1200,
+        "delay": 100,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    },
+    {
+      "type": "CSSAnimation",
+      "playState": "paused",
+      "animationName": "sncc-cnt",
+      "targetSelector": "span.cnt.n74",
+      "targetRect": {
+        "x": 1238,
+        "y": 2199.734375,
+        "width": 17.140625,
+        "height": 18.1875,
+        "top": 2199.734375,
+        "right": 1255.140625,
+        "bottom": 2217.921875,
+        "left": 1238
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "auto",
+          "computedOffset": 0
+        },
+        {
+          "offset": 1,
+          "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+          "composite": "replace",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 900,
+        "delay": 0,
+        "iterations": 1,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    }
+  ]
+}
